@@ -2,6 +2,7 @@ export const API_URL = 'https://justflatmate.in/api';
 export const SOCKET_URL = 'https://justflatmate.in';
 export const IMGBB_API_KEY = 'c9b3274f0ab709f131752ec398a9f041';
 export const RAZORPAY_KEY_ID = 'rzp_test_SG44kbdRqtUqN8';
+export const MAPBOX_TOKEN = 'pk.eyJ1IjoiYWJoaWplZXRzYWxnYXIiLCJhIjoiY21uYWQ3bHNzMGdkajJwc2g3bTlrbHp5eCJ9.4zkAnhb6Q1Z5E_r6_6dwyA';
 
 export const COLORS = {
   primary: '#FF1351',

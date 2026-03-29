@@ -1,8 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
 import { View, Text, TextInput, TouchableOpacity, Keyboard } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-
-const MAPBOX_TOKEN = 'pk.eyJ1IjoiYWJoaWplZXRzYWxnYXIiLCJhIjoiY21uYWQ3bHNzMGdkajJwc2g3bTlrbHp5eCJ9.4zkAnhb6Q1Z5E_r6_6dwyA';
+import { MAPBOX_TOKEN } from '../utils/constants';
 
 export default function LocationAutocomplete({ label, value, onChange, placeholder = 'Search location...', required, c }) {
   const [query, setQuery] = useState(value || '');
