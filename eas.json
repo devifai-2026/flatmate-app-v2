@@ -1,0 +1,39 @@
+{
+  "cli": {
+    "version": ">= 12.0.0"
+  },
+  "build": {
+    "preview": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EXPO_NO_HERMES_BUNDLED_SOURCE_MAP": "1"
+      }
+    },
+    "preview-arm": {
+      "android": {
+        "buildType": "apk",
+        "ndk": "26.1.10909125",
+        "gradleCommand": ":app:assembleRelease"
+      },
+      "distribution": "internal",
+      "env": {
+        "ABI_FILTERS": "arm64-v8a",
+        "EXPO_NO_HERMES_BUNDLED_SOURCE_MAP": "1"
+      }
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      }
+    },
+    "production-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal"
+    }
+  }
+}

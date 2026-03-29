@@ -4,15 +4,38 @@
   "main": "index.js",
   "scripts": {
     "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
     "web": "expo start --web"
   },
   "dependencies": {
+    "@expo/vector-icons": "^15.1.1",
+    "@react-navigation/bottom-tabs": "^7.15.9",
+    "@react-navigation/native": "^7.2.2",
+    "@react-navigation/stack": "^7.8.9",
+    "@reduxjs/toolkit": "^2.11.2",
+    "axios": "^1.14.0",
     "expo": "55.0.10-canary-20260328-2049187",
+    "expo-av": "^16.0.8",
+    "expo-clipboard": "^55.0.10-canary-20260328-2049187",
+    "expo-dev-client": "55.0.20-canary-20260328-2049187",
+    "expo-haptics": "^55.0.10-canary-20260328-2049187",
+    "expo-image-picker": "^55.0.15-canary-20260328-2049187",
+    "expo-linear-gradient": "^55.0.10-canary-20260328-2049187",
+    "expo-location": "^55.1.5-canary-20260328-2049187",
+    "expo-secure-store": "^55.0.10-canary-20260328-2049187",
     "expo-status-bar": "55.0.5-canary-20260328-2049187",
     "react": "19.2.0",
-    "react-native": "0.83.4"
+    "react-native": "0.83.4",
+    "react-native-gesture-handler": "^2.30.1",
+    "react-native-razorpay": "^2.3.1",
+    "react-native-safe-area-context": "^5.7.0",
+    "react-native-screens": "^4.24.0",
+    "react-native-svg": "15.15.3",
+    "react-native-toast-message": "^2.3.3",
+    "react-native-webview": "13.16.0",
+    "react-redux": "^9.2.0",
+    "socket.io-client": "^4.8.3"
   },
   "private": true
 }
