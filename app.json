@@ -1,0 +1,118 @@
+{
+  "expo": {
+    "name": "FlatMate",
+    "slug": "flatmate-app",
+    "version": "1.0.0",
+    "scheme": "justflatmate",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#FF1351"
+    },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "in.justflatmate.app",
+      "associatedDomains": [
+        "applinks:justflatmate.com",
+        "applinks:justflatmate.in"
+      ],
+      "infoPlist": {
+        "NSCameraUsageDescription": "FlatMate needs camera access to take photos for your listings and profile.",
+        "NSPhotoLibraryUsageDescription": "FlatMate needs photo library access to upload images for listings and chat.",
+        "NSMicrophoneUsageDescription": "FlatMate needs microphone access to send voice messages.",
+        "NSLocationWhenInUseUsageDescription": "FlatMate needs your location to find rooms and roommates near you."
+      }
+    },
+    "android": {
+      "package": "in.justflatmate.app",
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "justflatmate.com",
+              "pathPrefix": "/rooms"
+            },
+            {
+              "scheme": "https",
+              "host": "justflatmate.com",
+              "pathPrefix": "/pgs"
+            },
+            {
+              "scheme": "https",
+              "host": "justflatmate.com",
+              "pathPrefix": "/roommates"
+            },
+            {
+              "scheme": "https",
+              "host": "justflatmate.in",
+              "pathPrefix": "/rooms"
+            },
+            {
+              "scheme": "https",
+              "host": "justflatmate.in",
+              "pathPrefix": "/pgs"
+            },
+            {
+              "scheme": "https",
+              "host": "justflatmate.in",
+              "pathPrefix": "/roommates"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ],
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/icon.png",
+        "backgroundColor": "#FF1351"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.RECORD_AUDIO",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.MODIFY_AUDIO_SETTINGS"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "FlatMate needs access to your photos for uploading listing images and profile pictures."
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "FlatMate needs your location to find rooms near you."
+        }
+      ],
+      [
+        "expo-av",
+        {
+          "microphonePermission": "FlatMate needs microphone access for voice messages."
+        }
+      ]
+    ],
+    "owner": "uissubho98",
+    "extra": {
+      "eas": {
+        "projectId": "832c44c3-e8af-4869-9dce-8ef567a0568f"
+      }
+    }
+  }
+}
