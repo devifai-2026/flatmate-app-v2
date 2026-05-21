@@ -9,6 +9,14 @@ import { COLORS as _C, getAvatar } from '../utils/constants';
 import { useTheme, useColors } from '../context/ThemeContext';
 import api from '../services/api';
 
+function Input({ value, onChangeText, placeholder, kbt, colors }) {
+  return (
+    <TextInput value={value} onChangeText={kbt ? (v) => onChangeText(v.replace(/[^0-9]/g, '')) : onChangeText} placeholder={placeholder} placeholderTextColor={colors.muted}
+      keyboardType={kbt ? 'number-pad' : 'default'}
+      style={{ backgroundColor: colors.surface, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 14, color: colors.text, marginBottom: 12, borderWidth: 1, borderColor: colors.border }} />
+  );
+}
+
 export default function TeamsScreen() {
   const COLORS = useColors();
   const nav = useNavigation();
@@ -291,12 +299,6 @@ export default function TeamsScreen() {
     </Modal>
   );
 
-  const Input = ({ value, onChangeText, placeholder, kbt }) => (
-    <TextInput value={value} onChangeText={kbt ? (v) => onChangeText(v.replace(/[^0-9]/g, '')) : onChangeText} placeholder={placeholder} placeholderTextColor={COLORS.muted}
-      keyboardType={kbt ? 'number-pad' : 'default'}
-      style={{ backgroundColor: COLORS.surface, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 14, fontSize: 14, color: COLORS.text, marginBottom: 12, borderWidth: 1, borderColor: COLORS.border }} />
-  );
-
   return (
     <View style={{ flex: 1, backgroundColor: COLORS.surface }}>
       <SafeAreaView style={{ flex: 1 }}>
@@ -334,12 +336,12 @@ export default function TeamsScreen() {
 
         {/* Create Team Modal */}
         <BottomModal visible={showCreate} onClose={() => setShowCreate(false)} title="Create Team">
-          <Input value={cName} onChangeText={setCName} placeholder="Team name *" />
-          <Input value={cLocation} onChangeText={setCLocation} placeholder="City (optional)" />
-          <Input value={cDesc} onChangeText={setCDesc} placeholder="Description (optional)" />
+          <Input value={cName} onChangeText={setCName} placeholder="Team name *" colors={COLORS} />
+          <Input value={cLocation} onChangeText={setCLocation} placeholder="City (optional)" colors={COLORS} />
+          <Input value={cDesc} onChangeText={setCDesc} placeholder="Description (optional)" colors={COLORS} />
           <View style={{ flexDirection: 'row' }}>
-            <View style={{ flex: 1, marginRight: 8 }}><Input value={cBudgetMin} onChangeText={setCBudgetMin} placeholder="Budget min" kbt /></View>
-            <View style={{ flex: 1 }}><Input value={cBudgetMax} onChangeText={setCBudgetMax} placeholder="Budget max" kbt /></View>
+            <View style={{ flex: 1, marginRight: 8 }}><Input value={cBudgetMin} onChangeText={setCBudgetMin} placeholder="Budget min" kbt colors={COLORS} /></View>
+            <View style={{ flex: 1 }}><Input value={cBudgetMax} onChangeText={setCBudgetMax} placeholder="Budget max" kbt colors={COLORS} /></View>
           </View>
           <Text style={{ fontSize: 12, fontWeight: '700', color: COLORS.muted, marginBottom: 8 }}>Max Members</Text>
           <View style={{ flexDirection: 'row', marginBottom: 16 }}>
@@ -357,7 +359,7 @@ export default function TeamsScreen() {
 
         {/* Join Team Modal */}
         <BottomModal visible={showJoin} onClose={() => setShowJoin(false)} title="Join Team">
-          <Input value={passkey} onChangeText={setPasskey} placeholder="Enter passkey" />
+          <Input value={passkey} onChangeText={setPasskey} placeholder="Enter passkey" colors={COLORS} />
           <TouchableOpacity onPress={handleJoin} disabled={joining} style={{ backgroundColor: COLORS.primary, borderRadius: 14, paddingVertical: 16, alignItems: 'center' }}>
             {joining ? <ActivityIndicator color="#fff" /> : <Text style={{ color: '#fff', fontWeight: '700', fontSize: 15 }}>Join Team</Text>}
           </TouchableOpacity>

@@ -41,6 +41,7 @@ export default function SearchScreen() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
 
   const [fMin, setFMin] = useState('');
@@ -91,6 +92,11 @@ export default function SearchScreen() {
   useEffect(() => { fetchData(1); }, [tab, sort]);
   const onSearch = () => fetchData(1);
   const loadMore = () => { if (hasMore && !loading) fetchData(page + 1, true); };
+  const onRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await fetchData(1);
+    setRefreshing(false);
+  }, [fetchData]);
   const applyFilters = () => { setShowFilters(false); fetchData(1); };
   const resetFilters = () => { setFMin(''); setFMax(''); setFRoomType(''); setFFurnishing(''); setFTenant(''); setFParking(''); setFGender(''); setFSharing(''); setFMeals(false); setFMealType(''); setFFood(''); setFReligion(''); setFOccupation(''); setFSchedule(''); setFRoomPref(''); setFNonSmoke(false); setFNonDrink(false); setFPet(false); setFTags([]); };
 
@@ -373,6 +379,8 @@ export default function SearchScreen() {
           contentContainerStyle={{ paddingBottom: 100 }}
           onEndReached={loadMore}
           onEndReachedThreshold={0.3}
+          refreshing={refreshing}
+          onRefresh={onRefresh}
           showsVerticalScrollIndicator={false}
           ListEmptyComponent={!loading ? (
             <View style={{ alignItems: 'center', paddingTop: 70, paddingHorizontal: 20 }}>

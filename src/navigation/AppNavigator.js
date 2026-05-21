@@ -5,6 +5,7 @@ import { createStackNavigator } from '@react-navigation/stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { View, Text, Platform, TouchableOpacity } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as SecureStore from 'expo-secure-store';
 import { loadStoredAuth } from '../redux/slices/authSlice';
@@ -59,8 +60,9 @@ function ChatBadge() {
 
 function FloatingTabBar({ state, descriptors, navigation }) {
   const { theme: t } = useTheme();
+  const insets = useSafeAreaInsets();
   return (
-    <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingBottom: Platform.OS === 'ios' ? 24 : 10, paddingTop: 8, paddingHorizontal: 12, backgroundColor: t.tabBar, borderTopLeftRadius: 24, borderTopRightRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: -4 }, shadowOpacity: t.isDark ? 0.3 : 0.08, shadowRadius: 16, elevation: 16, borderTopWidth: t.isDark ? 1 : 0, borderColor: t.border }}>
+    <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingBottom: Math.max(insets.bottom, Platform.OS === 'ios' ? 16 : 8), paddingTop: 8, paddingHorizontal: 12, backgroundColor: t.tabBar, borderTopLeftRadius: 24, borderTopRightRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: -4 }, shadowOpacity: t.isDark ? 0.3 : 0.08, shadowRadius: 16, elevation: 16, borderTopWidth: t.isDark ? 1 : 0, borderColor: t.border }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around' }}>
         {state.routes.map((route, index) => {
           const focused = state.index === index;
