@@ -1,7 +1,7 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, Image, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, Linking, Animated, Modal } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
 import { useSelector, useDispatch } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
 import * as ImagePicker from 'expo-image-picker';
@@ -30,7 +30,8 @@ export default function ChatScreen() {
   const { conversationId } = useRoute().params;
   const dispatch = useDispatch();
   const socket = useSocket();
-  const { user } = useSelector((s) => s.auth);
+  const { user, token } = useSelector((s) => s.auth);
+  useFocusEffect(useCallback(() => { if (!token) nav.navigate('Login'); }, [token]));
   const messages = useSelector((s) => s.chat.messages[conversationId] || []);
   const pagination = useSelector((s) => s.chat.messagePagination[conversationId]);
   const conversations = useSelector((s) => s.chat.conversations);

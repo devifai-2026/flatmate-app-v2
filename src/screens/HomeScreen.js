@@ -24,7 +24,7 @@ export default function HomeScreen() {
   const nav = useNavigation();
   const dispatch = useDispatch();
   const { theme, toggleTheme } = useTheme();
-  const { user } = useSelector((s) => s.auth);
+  const { user, token } = useSelector((s) => s.auth);
   const { balance } = useSelector((s) => s.wallet);
   const { unreadCount } = useNotifications();
   const [rooms, setRooms] = useState([]);
@@ -103,7 +103,7 @@ export default function HomeScreen() {
           </View>
 
           {/* ── Create Post CTA ── */}
-          <TouchableOpacity onPress={() => nav.navigate('Post')} activeOpacity={0.85} style={{ marginHorizontal: 20, marginTop: 20 }}>
+          <TouchableOpacity onPress={() => token ? nav.navigate('Post') : nav.navigate('Login')} activeOpacity={0.85} style={{ marginHorizontal: 20, marginTop: 20 }}>
             <LinearGradient
               colors={t.isDark ? [t.primary + '18', t.primaryDark + '12'] : [t.primary + '08', t.primaryLight + '06']}
               start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
@@ -261,11 +261,11 @@ export default function HomeScreen() {
                 </View>
               </View>
               <View style={{ flexDirection: 'row' }}>
-                <TouchableOpacity onPress={() => nav.navigate('Post', { tab: 'room' })} activeOpacity={0.8}
+                <TouchableOpacity onPress={() => token ? nav.navigate('Post', { tab: 'room' }) : nav.navigate('Login')} activeOpacity={0.8}
                   style={{ flex: 1, backgroundColor: t.primary, borderRadius: 14, paddingVertical: 13, alignItems: 'center', marginRight: 8 }}>
                   <Text style={{ color: '#fff', fontWeight: '700', fontSize: 13 }}>Post Room</Text>
                 </TouchableOpacity>
-                <TouchableOpacity onPress={() => nav.navigate('Post', { tab: 'pg' })} activeOpacity={0.8}
+                <TouchableOpacity onPress={() => token ? nav.navigate('Post', { tab: 'pg' }) : nav.navigate('Login')} activeOpacity={0.8}
                   style={{ flex: 1, backgroundColor: t.card, borderRadius: 14, paddingVertical: 13, alignItems: 'center', borderWidth: 1, borderColor: t.primary + '40' }}>
                   <Text style={{ color: t.primary, fontWeight: '700', fontSize: 13 }}>Post PG</Text>
                 </TouchableOpacity>
@@ -287,7 +287,7 @@ export default function HomeScreen() {
                   <Text style={{ fontSize: 12, color: t.muted, marginTop: 2 }}>Post your requirement and get matched with compatible people</Text>
                 </View>
               </View>
-              <TouchableOpacity onPress={() => nav.navigate('Post', { tab: 'requirement' })} activeOpacity={0.8}
+              <TouchableOpacity onPress={() => token ? nav.navigate('Post', { tab: 'requirement' }) : nav.navigate('Login')} activeOpacity={0.8}
                 style={{ marginTop: 14, backgroundColor: t.primary, borderRadius: 14, paddingVertical: 14, alignItems: 'center', flexDirection: 'row', justifyContent: 'center' }}>
                 <Ionicons name="search" size={16} color="#fff" style={{ marginRight: 6 }} />
                 <Text style={{ color: '#fff', fontWeight: '700', fontSize: 14 }}>Find Roommate</Text>

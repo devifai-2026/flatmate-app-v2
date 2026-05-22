@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "FlatMate",
+    "name": "JustFlatmate",
     "slug": "flatmate-app",
     "version": "1.1.1",
     "scheme": "justflatmate",
@@ -20,15 +20,15 @@
         "applinks:justflatmate.in"
       ],
       "infoPlist": {
-        "NSCameraUsageDescription": "FlatMate needs camera access to take photos for your listings and profile.",
-        "NSPhotoLibraryUsageDescription": "FlatMate needs photo library access to upload images for listings and chat.",
-        "NSMicrophoneUsageDescription": "FlatMate needs microphone access to send voice messages.",
-        "NSLocationWhenInUseUsageDescription": "FlatMate needs your location to find rooms and roommates near you."
+        "NSCameraUsageDescription": "JustFlatmate needs camera access to take photos for your listings and profile.",
+        "NSPhotoLibraryUsageDescription": "JustFlatmate needs photo library access to upload images for listings and chat.",
+        "NSMicrophoneUsageDescription": "JustFlatmate needs microphone access to send voice messages.",
+        "NSLocationWhenInUseUsageDescription": "JustFlatmate needs your location to find rooms and roommates near you."
       }
     },
     "android": {
       "package": "in.justflatmate.app",
-      "versionCode": 3,
+      "versionCode": 4,
       "intentFilters": [
         {
           "action": "VIEW",
@@ -94,19 +94,19 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "FlatMate needs access to your photos for uploading listing images and profile pictures."
+          "photosPermission": "JustFlatmate needs access to your photos for uploading listing images and profile pictures."
         }
       ],
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "FlatMate needs your location to find rooms near you."
+          "locationWhenInUsePermission": "JustFlatmate needs your location to find rooms near you."
         }
       ],
       [
         "expo-av",
         {
-          "microphonePermission": "FlatMate needs microphone access for voice messages."
+          "microphonePermission": "JustFlatmate needs microphone access for voice messages."
         }
       ]
     ],

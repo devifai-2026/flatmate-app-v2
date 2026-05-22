@@ -60,6 +60,7 @@ function ChatBadge() {
 
 function FloatingTabBar({ state, descriptors, navigation }) {
   const { theme: t } = useTheme();
+  const { token } = useSelector((s) => s.auth);
   const insets = useSafeAreaInsets();
   return (
     <View style={{ position: 'absolute', bottom: 0, left: 0, right: 0, paddingBottom: Math.max(insets.bottom, Platform.OS === 'ios' ? 16 : 8), paddingTop: 8, paddingHorizontal: 12, backgroundColor: t.tabBar, borderTopLeftRadius: 24, borderTopRightRadius: 24, shadowColor: '#000', shadowOffset: { width: 0, height: -4 }, shadowOpacity: t.isDark ? 0.3 : 0.08, shadowRadius: 16, elevation: 16, borderTopWidth: t.isDark ? 1 : 0, borderColor: t.border }}>
@@ -73,6 +74,10 @@ function FloatingTabBar({ state, descriptors, navigation }) {
           const label = isPost ? 'Post' : route.name;
 
           const onPress = () => {
+            if (!token && ['Post', 'Chats', 'Profile'].includes(route.name)) {
+              navigation.navigate('Login');
+              return;
+            }
             const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
             if (!focused && !event.defaultPrevented) navigation.navigate(route.name);
           };
@@ -227,13 +232,12 @@ export default function AppNavigator() {
       <NotificationProvider>
       <SocketProvider>
         <Stack.Navigator screenOptions={{ headerShown: false }}>
-          {!token ? (
-            <Stack.Screen name="Login" component={LoginScreen} />
-          ) : needsOnboarding ? (
+          {needsOnboarding ? (
             <Stack.Screen name="Onboarding" component={OnboardingScreen} />
           ) : (
             <>
               <Stack.Screen name="MainTabs" component={BottomTabs} />
+              <Stack.Screen name="Login" component={LoginScreen} />
               <Stack.Screen name="Chat" component={ChatScreen} />
               <Stack.Screen name="RoomDetail" component={RoomDetailScreen} />
               <Stack.Screen name="PGDetail" component={PGDetailScreen} />

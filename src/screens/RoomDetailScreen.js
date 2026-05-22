@@ -58,6 +58,7 @@ export default function RoomDetailScreen() {
   const images = room.images?.length > 0 ? room.images : ['https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800'];
 
   const handleChat = async () => {
+    if (!user) { nav.navigate('Login'); return; }
     if (!ownerId) return Toast.show({ type: 'error', text1: 'Owner info not available' });
     if (!isUnlocked) return handleUnlock();
     try {
@@ -67,6 +68,7 @@ export default function RoomDetailScreen() {
   };
 
   const handleUnlock = async () => {
+    if (!user) { nav.navigate('Login'); return; }
     if (balance < 19) { Toast.show({ type: 'error', text1: 'Insufficient tokens' }); nav.navigate('Wallet'); return; }
     setUnlocking(true);
     try {

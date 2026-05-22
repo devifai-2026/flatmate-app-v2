@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { View, Text, TextInput, TouchableOpacity, ScrollView, KeyboardAvoidingView, Platform, ImageBackground, ActivityIndicator, Dimensions } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { useNavigation } from '@react-navigation/native';
 import { useDispatch, useSelector } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -13,8 +14,9 @@ const AUTH_BG = 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=800
 
 
 export default function LoginScreen() {
+  const nav = useNavigation();
   const dispatch = useDispatch();
-  const { loading, error, otpSent } = useSelector((s) => s.auth);
+  const { loading, error, otpSent, token } = useSelector((s) => s.auth);
   const [step, setStep] = useState(0);
   const [phone, setPhone] = useState('');
   const [otp, setOtp] = useState(['', '', '', '']);
@@ -22,6 +24,7 @@ export default function LoginScreen() {
 
   useEffect(() => { if (error) { Toast.show({ type: 'error', text1: error }); dispatch(clearError()); } }, [error]);
   useEffect(() => { if (otpSent && step === 0) setStep(1); }, [otpSent]);
+  useEffect(() => { if (token) nav.navigate('MainTabs'); }, [token]);
 
   const handleSend = () => {
     if (phone.length < 10) return Toast.show({ type: 'error', text1: 'Enter valid 10-digit number' });

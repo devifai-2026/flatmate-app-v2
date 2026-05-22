@@ -1,7 +1,7 @@
 import React, { useEffect, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, Image, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
 import { useSelector, useDispatch } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
 import { COLORS as _C, getAvatar } from '../utils/constants';
@@ -34,7 +34,10 @@ export default function ChatListScreen() {
   const nav = useNavigation();
   const dispatch = useDispatch();
   const { conversations, loading } = useSelector((s) => s.chat);
-  const { user } = useSelector((s) => s.auth);
+  const { user, token } = useSelector((s) => s.auth);
+  useFocusEffect(useCallback(() => {
+    if (!token) { nav.navigate('Home'); nav.navigate('Login'); }
+  }, [token]));
 
   useEffect(() => { dispatch(fetchConversations()); }, []);
   const onRefresh = useCallback(() => { dispatch(fetchConversations()); }, []);

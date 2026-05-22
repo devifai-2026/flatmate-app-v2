@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { ScrollView, View, Text, TouchableOpacity, Image, ActivityIndicator, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation, useRoute } from '@react-navigation/native';
+import { useNavigation, useRoute, useFocusEffect } from '@react-navigation/native';
 import { useSelector, useDispatch } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -28,8 +28,11 @@ export default function ProfileScreen() {
   const nav = useNavigation();
   const route = useRoute();
   const dispatch = useDispatch();
-  const { user: authUser } = useSelector((s) => s.auth);
+  const { user: authUser, token } = useSelector((s) => s.auth);
   const isOtherUser = route.params?.userId && route.params.userId !== authUser?._id;
+  useFocusEffect(useCallback(() => {
+    if (!isOtherUser && !token) { nav.navigate('Home'); nav.navigate('Login'); }
+  }, [isOtherUser, token]));
   const [profile, setProfile] = useState(isOtherUser ? null : authUser);
   const [loading, setLoading] = useState(isOtherUser);
 

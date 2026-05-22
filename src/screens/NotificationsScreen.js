@@ -1,7 +1,8 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import { View, Text, FlatList, TouchableOpacity, RefreshControl, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { useNavigation } from '@react-navigation/native';
+import { useNavigation, useFocusEffect } from '@react-navigation/native';
+import { useSelector } from 'react-redux';
 import { Ionicons } from '@expo/vector-icons';
 import Toast from 'react-native-toast-message';
 import { COLORS as _C } from '../utils/constants';
@@ -36,6 +37,8 @@ export default function NotificationsScreen() {
     }
   };
   const nav = useNavigation();
+  const { token } = useSelector((s) => s.auth);
+  useFocusEffect(useCallback(() => { if (!token) { nav.goBack(); nav.navigate('Login'); } }, [token]));
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 

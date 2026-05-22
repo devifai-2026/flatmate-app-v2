@@ -28,7 +28,7 @@ export default function SearchScreen() {
   const nav = useNavigation();
   const route = useRoute();
   const { theme: t } = useTheme();
-  const { user } = useSelector((s) => s.auth);
+  const { user, token } = useSelector((s) => s.auth);
   const prefs = user?.preferences;
   const [tab, setTab] = useState(route.params?.tab ?? 0);
 
@@ -359,7 +359,7 @@ export default function SearchScreen() {
             </View>
           )}
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => nav.navigate('Post')} activeOpacity={0.8}
+        <TouchableOpacity onPress={() => token ? nav.navigate('Post') : nav.navigate('Login')} activeOpacity={0.8}
           style={{ flexDirection: 'row', alignItems: 'center', height: 42, paddingHorizontal: 16, borderTopRightRadius: 21, borderBottomRightRadius: 21, backgroundColor: t.primary, borderWidth: 1, borderColor: t.primary }}>
           <Ionicons name="add" size={18} color="#fff" style={{ marginRight: 4 }} />
           <Text style={{ fontSize: 13, fontWeight: '700', color: '#fff' }}>Create Post</Text>
